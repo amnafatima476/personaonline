@@ -248,3 +248,174 @@ document.addEventListener('keydown', event => {
     closePanels();
   }
 });
+// REAL-LIFE SCENARIO LAB
+
+const scenarios = [
+  {
+    category: "PHISHING AWARENESS",
+    question: "Your account is about to be blocked!",
+    description:
+      "You receive a message claiming your account will be suspended unless you click a link immediately. What should you do?",
+    options: [
+      "Click the link immediately to save your account.",
+      "Ignore the message and verify through the official website or app.",
+      "Forward the link to your friends."
+    ],
+    answer: 1,
+    explanation:
+      "Correct! Urgent messages are commonly used in phishing attempts. Always verify account warnings through official channels instead of clicking unexpected links."
+  },
+  {
+    category: "DIGITAL PRIVACY",
+    question: "An app requests access to your location and contacts.",
+    description:
+      "You are installing a new photo-editing app. It requests access to your contacts and location. What is the safest decision?",
+    options: [
+      "Allow everything to continue quickly.",
+      "Check whether the permissions are necessary and deny unnecessary access.",
+      "Share the permissions with your friends."
+    ],
+    answer: 1,
+    explanation:
+      "Correct! Apps should only receive permissions needed for their functions. Reviewing permissions helps protect your personal information."
+  },
+  {
+    category: "SOCIAL MANIPULATION",
+    question: "Someone online pressures you to share a personal photo.",
+    description:
+      "A person you recently met online keeps asking you to share a private photo and says you should trust them. What should you do?",
+    options: [
+      "Share it because they seem friendly.",
+      "Send it only if they promise not to share it.",
+      "Refuse, protect your privacy and block or report them if they continue."
+    ],
+    answer: 2,
+    explanation:
+      "Correct! You never have to share private images to prove trust. Protect your boundaries and use blocking or reporting tools when necessary."
+  }
+];
+
+let scenarioIndex = 0;
+let scenarioPoints = 0;
+let scenarioAnswered = false;
+
+const scenarioEl = id => document.getElementById(id);
+
+function renderScenario() {
+  const s = scenarios[scenarioIndex];
+
+  scenarioAnswered = false;
+
+  scenarioEl("scenarioNumber").textContent =
+    `Scenario ${scenarioIndex + 1} of ${scenarios.length}`;
+
+  scenarioEl("scenarioScore").textContent =
+    `Score: ${scenarioPoints}`;
+
+  scenarioEl("scenarioProgressBar").style.width =
+    `${((scenarioIndex + 1) / scenarios.length) * 100}%`;
+
+  scenarioEl("scenarioCategory").textContent = s.category;
+  scenarioEl("scenarioQuestion").textContent = s.question;
+  scenarioEl("scenarioDescription").textContent = s.description;
+
+  scenarioEl("scenarioFeedback").classList.add("hidden");
+  scenarioEl("scenarioNext").classList.add("hidden");
+
+  scenarioEl("scenarioOptions").innerHTML = "";
+
+  s.options.forEach((option, index) => {
+    const button = document.createElement("button");
+
+    button.className = "scenario-option";
+    button.textContent = option;
+
+    button.addEventListener("click", () => {
+      answerScenario(index);
+    });
+
+    scenarioEl("scenarioOptions").appendChild(button);
+  });
+}
+
+function answerScenario(selected) {
+  if (scenarioAnswered) return;
+
+  scenarioAnswered = true;
+
+  const s = scenarios[scenarioIndex];
+  const buttons =
+    scenarioEl("scenarioOptions").querySelectorAll("button");
+
+  buttons.forEach((button, index) => {
+    button.disabled = true;
+
+    if (index === s.answer) {
+      button.classList.add("correct");
+    } else if (index === selected) {
+      button.classList.add("incorrect");
+    }
+  });
+
+  if (selected === s.answer) {
+    scenarioPoints++;
+  }
+
+  scenarioEl("scenarioScore").textContent =
+    `Score: ${scenarioPoints}`;
+
+  scenarioEl("feedbackTitle").textContent =
+    selected === s.answer
+      ? "Correct! Well done."
+      : "Not quite! Let's learn.";
+
+  scenarioEl("feedbackText").textContent = s.explanation;
+
+  scenarioEl("scenarioFeedback").classList.remove("hidden");
+
+  scenarioEl("scenarioNext").textContent =
+    scenarioIndex === scenarios.length - 1
+      ? "View Final Score"
+      : "Next Scenario";
+
+  scenarioEl("scenarioNext").classList.remove("hidden");
+}
+
+function nextScenario() {
+  if (scenarioIndex < scenarios.length - 1) {
+    scenarioIndex++;
+    renderScenario();
+  } else {
+    showScenarioResults();
+  }
+}
+
+function showScenarioResults() {
+  scenarioEl("scenarioCard")?.classList.add("hidden");
+  scenarioEl("scenarioComplete").classList.remove("hidden");
+
+  scenarioEl("scenarioFinalScore").textContent =
+    `You answered ${scenarioPoints} out of ${scenarios.length} scenarios correctly.`;
+
+  scenarioEl("scenarioFinalMessage").textContent =
+    scenarioPoints === 3
+      ? "Excellent! You demonstrated strong awareness in these scenarios."
+      : scenarioPoints === 2
+      ? "Good effort! Keep practising safe online decisions."
+      : "Keep learning! Review the explanations and practise safer online habits.";
+}
+
+function restartScenarioLab() {
+  scenarioIndex = 0;
+  scenarioPoints = 0;
+
+  scenarioEl("scenarioComplete").classList.add("hidden");
+  scenarioEl("scenarioCard").classList.remove("hidden");
+
+  renderScenario();
+}
+
+scenarioEl("scenarioNext").addEventListener("click", nextScenario);
+scenarioEl("scenarioRestart").addEventListener("click", restartScenarioLab);
+
+renderScenario();
