@@ -16,9 +16,64 @@
     <section class="features section" id="how"><div class="section-heading"><div><div class="section-kicker">02 / EXPLORE YOUR DIGITAL SELF</div><h2>Two sides of<br><span class="gradient-text">your online life.</span></h2></div><p>One short assessment. Two complementary perspectives to help you reflect on your digital habits.</p></div><div class="feature-grid"><article class="feature-card feature-purple"><div class="feature-icon">◉</div><span class="feature-number">PROFILE 01</span><h3>Your Digital Persona</h3><p>Explore self-expression, online communication, social influence and the way you present yourself online.</p><ul><li>Online self-expression</li><li>Social influence awareness</li><li>Communication and anonymity</li></ul></article><article class="feature-card feature-blue"><div class="feature-icon">⌑</div><span class="feature-number">PROFILE 02</span><h3>Your Digital Risk</h3><p>Reflect on privacy decisions, oversharing, suspicious requests and your awareness of manipulation.</p><ul><li>Privacy habits</li><li>Digital footprint awareness</li><li>Manipulation recognition</li></ul></article></div></section>
     <section class="steps section"><div class="section-kicker">03 / SIMPLE BY DESIGN</div><h2>Insight starts with<br><span class="gradient-text">a few questions.</span></h2><div class="step-grid"><div><span>01</span><h3>Answer honestly</h3><p>Respond to everyday online situations and habits.</p></div><div><span>02</span><h3>Explore your results</h3><p>See separate persona and digital-risk indicators.</p></div><div><span>03</span><h3>Take useful steps</h3><p>Read practical suggestions you can apply online.</p></div></div></section>
     <section class="cta-section section"><div class="cta-panel"><div class="eyebrow"><span class="pulse"></span> READY TO REFLECT?</div><h2>Your digital identity<br>is worth understanding.</h2><p>No account. No judgement. Just a chance to understand your online habits.</p><button class="primary-btn" id="bottomStart">Start your assessment <span>→</span></button></div></section>
+  <section id="scenarioLab" class="scenario-lab">
+  <div class="scenario-heading">
+    <span class="scenario-tag">INTERACTIVE LEARNING</span>
+    <h2>Real-Life Scenario Lab</h2>
+    <p>
+      Test your decisions in everyday online situations.
+      Choose an answer and learn how to stay safer online.
+    </p>
+  </div>
+
+  <div class="scenario-card"
+   id="scenarioCard">
+    <div class="scenario-progress">
+      <span id="scenarioNumber">Scenario 1 of 3</span>
+      <span id="scenarioScore">Score: 0</span>
+     </div>
+
+    <div class="scenario-track">
+      <div id="scenarioProgressBar"></div>
+    </div>
+
+    <span id="scenarioCategory" class="scenario-category">
+      PHISHING AWARENESS
+    </span>
+
+    <h3 id="scenarioQuestion">
+      Your account is about to be blocked!
+    </h3>
+
+    <p id="scenarioDescription">
+      You receive a message claiming your account will be
+      suspended unless you click a link immediately.
+    </p>
+
+    <div id="scenarioOptions" class="scenario-options"></div>
+
+    <div id="scenarioFeedback" class="scenario-feedback hidden">
+      <h4 id="feedbackTitle"></h4>
+      <p id="feedbackText"></p>
+    </div>
+
+    <button id="scenarioNext" class="scenario-next hidden">
+      Next Scenario
+    </button>
+  </div>
+
+  <div id="scenarioComplete" class="scenario-complete hidden">
+    <h3>Scenario Lab Completed!</h3>
+    <p id="scenarioFinalScore"></p>
+    <p id="scenarioFinalMessage"></p>
+    <button id="scenarioRestart">Try Again</button>
+  </div>
+</section>
   </main>
   <footer><a class="brand" href="#home"><span class="brand-mark">P</span>Persona<span>Online</span></a><p>Understand your behaviour. Navigate the digital world thoughtfully.</p><small>Educational project · Your responses stay in this browser.</small></footer>
   <section class="assessment-shell hidden" id="assessment" aria-live="polite"><div class="assessment-top"><a class="brand" href="#home"><span class="brand-mark">P</span>Persona<span>Online</span></a><button class="icon-btn" id="closeAssessment" aria-label="Close assessment">✕</button></div><div class="assessment-content"><div class="assessment-label">YOUR DIGITAL SELF-ASSESSMENT</div><div class="progress-row"><span id="progressText">QUESTION 01 OF 15</span><span id="progressPercent">7%</span></div><div class="progress-track"><div id="progressFill"></div></div><div id="questionArea"></div><div class="assessment-controls"><button class="back-btn" id="backBtn" disabled>← Back</button><button class="primary-btn" id="nextBtn" disabled>Continue →</button></div><p class="privacy-line">Your answers are processed locally in your browser and are not sent to a server.</p></div></section>
   <section class="results-shell hidden" id="results"><div class="results-top"><a class="brand" href="#home"><span class="brand-mark">P</span>Persona<span>Online</span></a><button class="icon-btn" id="closeResults" aria-label="Close results">✕</button></div><div class="results-content"><div class="assessment-label">YOUR PERSONAONLINE RESULTS</div><h1>Your digital world,<br><span class="gradient-text">in perspective.</span></h1><p class="results-intro">These educational indicators reflect your answers, not a fixed label or diagnosis.</p><div class="result-grid"><article class="result-card"><div class="result-card-top"><span>01 / DIGITAL PERSONA</span><span>◉</span></div><h2 id="personaTitle">Reflective Connector</h2><p id="personaDesc"></p><div id="personaBars"></div></article><article class="result-card risk-card"><div class="result-card-top"><span>02 / DIGITAL RISK</span><span>⌑</span></div><h2 id="riskTitle">Developing Awareness</h2><p id="riskDesc"></p><div id="riskBars"></div></article></div><div class="recommendations"><div class="section-kicker">YOUR NEXT STEPS</div><h2>Small habits make<br>a meaningful difference.</h2><ul id="recommendationList"></ul></div><div class="results-actions"><button class="primary-btn" id="restartBtn">Retake assessment ↻</button><button class="secondary-btn" id="printBtn">Save / print results</button></div><p class="privacy-line">Scores are simple educational indicators based on this questionnaire. They are not validated psychological scales or a formal security rating.</p></div></section>
   <script src="script.js"></script>
 </body></html>
+
+
