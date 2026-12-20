@@ -77,4 +77,171 @@
   #results .score-track i {
     background: #5269b5 !important;
   }
-}s
+}
+/* REAL-LIFE SCENARIO LAB */
+
+.scenario-lab {
+  max-width: 850px;
+  margin: 70px auto;
+  padding: 35px 20px;
+  color: #ffffff;
+}
+
+.scenario-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.scenario-tag {
+  color: #9d8cff;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.scenario-heading h2 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.scenario-heading p {
+  color: #aeb8ce;
+  line-height: 1.7;
+}
+
+.scenario-card,
+.scenario-complete {
+  background: #151d32;
+  border: 1px solid #303b59;
+  border-radius: 18px;
+  padding: 28px;
+}
+
+.scenario-progress {
+  display: flex;
+  justify-content: space-between;
+  color: #b8c3dc;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.scenario-track {
+  height: 7px;
+  background: #303b59;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+#scenarioProgressBar {
+  height: 100%;
+  width: 33.33%;
+  background: #9d8cff;
+  transition: width 0.3s;
+}
+
+.scenario-category {
+  color: #a995ff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.scenario-card h3 {
+  font-size: 22px;
+  margin: 15px 0 10px;
+}
+
+.scenario-card p {
+  color: #b8c3dc;
+  line-height: 1.7;
+}
+
+.scenario-options {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.scenario-option {
+  width: 100%;
+  text-align: left;
+  padding: 15px;
+  border: 1px solid #3b4969;
+  border-radius: 10px;
+  background: #202b45;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.scenario-option:hover:not(:disabled) {
+  border-color: #a995ff;
+  background: #2a3655;
+}
+
+.scenario-option:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.scenario-option.correct {
+  border-color: #36c98f;
+  background: #173d37;
+}
+
+.scenario-option.incorrect {
+  border-color: #e57b85;
+  background: #482832;
+}
+
+.scenario-feedback {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #202b45;
+  border-left: 4px solid #9d8cff;
+}
+
+.scenario-feedback h4 {
+  margin: 0 0 8px;
+}
+
+.scenario-feedback p {
+  margin: 0;
+}
+
+.scenario-next,
+#scenarioRestart {
+  margin-top: 20px;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 9px;
+  background: #8d79e8;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.scenario-complete {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.scenario-complete h3 {
+  color: #a995ff;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .scenario-card {
+    padding: 20px;
+  }
+
+  .scenario-heading h2 {
+    font-size: 25px;
+  }
+}
